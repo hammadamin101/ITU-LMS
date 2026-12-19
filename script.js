@@ -1,6 +1,25 @@
-// Change between Login and Registration
+import { auth, db } from "./firebase.js";
 
-function changeForm() {
+import {
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    signOut,
+    onAuthStateChanged,
+    updateProfile
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+    doc,
+    setDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+
+console.log("Firebase initialized successfully");
+
+
+// Change Login and Registration Form
+
+window.changeForm = function () {
 
     let name = document.getElementById("name");
     let title = document.getElementById("formTitle");
@@ -29,65 +48,176 @@ function changeForm() {
 
         text.innerText = "Create an account";
     }
-}
+};
 
 
-// Temporary Login for interface testing
+// Registration
 
-function login() {
+window.register = async function () {
 
-    document.getElementById("loginPage").hidden = true;
+    let name = document.getElementById("name").value.trim();
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
 
-    document.getElementById("mainPage").hidden = false;
+    if (name == "" || email == "" || password == "") {
 
-    showPage("dashboard");
-}
+        alert("Please fill all fields");
+        return;
+    }
+
+    if (password.length < 6) {
+
+        alert("Password must contain at least 6 characters");
+        return;
+    }
+
+    try {
+
+        let result = await createUserWithEmailAndPassword(
+            auth, email, password
+        );
+
+        let user = result.user;
+
+        await updateProfile(user, {
+            displayName: name
+        });
+
+        await setDoc(doc(db, "users", user.uid), {
+            name: name,
+            email: user.email
+        });
+
+        document.getElementById("welcome").innerText =
+            "Welcome, " + name + "!";
+
+        alert("Registration Successful");
+
+    }
+
+    catch (error) {
+
+        alert(error.message);
+    }
+
+};
 
 
-// Temporary Registration
+// Login
 
-function register() {
+window.login = async function () {
 
-    alert("Registration will be connected with Firebase.");
+    let email = document.getElementById("email").value.trim();
+    let password = document.getElementById("password").value;
 
-    changeForm();
-}
+    if (email == "" || password == "") {
 
+        alert("Enter email and password");
+        return;
+    }
 
-// Navigation
+    try {
 
-function showPage(pageName) {
+        await signInWithEmailAndPassword(
+            auth, email, password
+        );
 
-    document.getElementById("dashboard").hidden = true;
-    document.getElementById("courses").hidden = true;
-    document.getElementById("assignments").hidden = true;
-    document.getElementById("courseDetails").hidden = true;
+        alert("Login Successful");
 
-    document.getElementById(pageName).hidden = false;
-}
+    }
+
+    catch (error) {
+
+        alert(error.message);
+    }
+
+};
 
 
 // Logout
 
-function logout() {
+window.logout = async function () {
 
-    document.getElementById("mainPage").hidden = true;
+    try {
 
-    document.getElementById("loginPage").hidden = false;
-}
+        await signOut(auth);
+
+        document.getElementById("email").value = "";
+        document.getElementById("password").value = "";
+        document.getElementById("name").value = "";
+
+        if (!document.getElementById("name").hidden) {
+            window.changeForm();
+        }
+
+        alert("Logged Out Successfully");
+
+    }
+
+    catch (error) {
+
+        alert(error.message);
+    }
+
+};
 
 
-// Temporary Course Function
+// Check Login Status
 
-function addCourse() {
+onAuthStateChanged(auth, function (user) {
 
-    alert("Firebase connection required.");
-}
+    if (user) {
+
+        document.getElementById("loginPage").hidden = true;
+
+        document.getElementById("mainPage").hidden = false;
+
+        document.getElementById("welcome").innerText =
+            "Welcome, " + (user.displayName || user.email) + "!";
+
+        window.showPage("dashboard");
+    }
+
+    else {
+
+        document.getElementById("loginPage").hidden = false;
+
+        document.getElementById("mainPage").hidden = true;
+    }
+
+});
 
 
-// Temporary Assignment Function
+// Navigation
 
-function addAssignment() {
+window.showPage = function (pageName) {
 
-    alert("Firebase connection required.");
-}
+    document.getElementById("dashboard").hidden = true;
+
+    document.getElementById("courses").hidden = true;
+
+    document.getElementById("assignments").hidden = true;
+
+    document.getElementById("courseDetails").hidden = true;
+
+    document.getElementById(pageName).hidden = false;
+
+};
+
+
+// Course functionality will be added later
+
+window.addCourse = function () {
+
+    alert("Course management will be added next.");
+
+};
+
+
+// Assignment functionality will be added later
+
+window.addAssignment = function () {
+
+    alert("Assignment management will be added next.");
+
+};
