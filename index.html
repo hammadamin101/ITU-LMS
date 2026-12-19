@@ -1,15 +1,223 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
     <title>ITU LMS</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
+
 <body>
 
-    <h1>ITU Learning Management System</h1>
-    <p>Welcome to ITU LMS</p>
+    <!-- Login Section -->
 
-    <script type="module" src="script.js"></script>
+    <div id="loginPage">
+
+        <div class="loginBox">
+
+            <h1>ITU LMS</h1>
+            <p>Information Technology University</p>
+
+            <h2 id="formTitle">Login</h2>
+
+            <input type="text" id="name"
+                   placeholder="Full Name" hidden>
+
+            <input type="email" id="email"
+                   placeholder="Email Address">
+
+            <input type="password" id="password"
+                   placeholder="Password">
+
+            <button onclick="login()" id="loginButton">
+                Login
+            </button>
+
+            <button onclick="register()" id="registerButton" hidden>
+                Register
+            </button>
+
+            <p onclick="changeForm()" id="changeText">
+                Create an account
+            </p>
+
+            <small>Student-developed project</small>
+
+        </div>
+
+    </div>
+
+    <!-- Main Website -->
+
+    <div id="mainPage" hidden>
+
+        <div class="sidebar">
+
+            <h2>ITU LMS</h2>
+
+            <button onclick="showPage('dashboard')">
+                Dashboard
+            </button>
+
+            <button onclick="showPage('courses')">
+                Courses
+            </button>
+
+            <button onclick="showPage('assignments')">
+                Assignments
+            </button>
+
+            <button onclick="logout()">
+                Logout
+            </button>
+
+        </div>
+
+        <div class="content">
+
+            <div class="header">
+                <h2>Information Technology University</h2>
+                <p>Student Portal | Fall 2026</p>
+            </div>
+
+            <!-- Dashboard -->
+
+            <div id="dashboard" class="page">
+
+                <h1>Dashboard</h1>
+
+                <h3 id="welcome">Welcome, Student!</h3>
+
+                <div class="cards">
+
+                    <div class="card">
+                        <h3>Total Courses</h3>
+                        <h1 id="totalCourses">0</h1>
+                    </div>
+
+                    <div class="card">
+                        <h3>Pending Assignments</h3>
+                        <h1 id="pendingAssignments">0</h1>
+                    </div>
+
+                    <div class="card">
+                        <h3>Completed</h3>
+                        <h1 id="completedAssignments">0</h1>
+                    </div>
+
+                </div>
+
+                <div class="box">
+                    <h2>Upcoming Assignments</h2>
+
+                    <div id="upcomingList">
+                        <p>No upcoming assignments.</p>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Courses -->
+
+            <div id="courses" class="page" hidden>
+
+                <h1>Courses</h1>
+
+                <div class="box" id="courseForm">
+
+                    <h2>Add Course</h2>
+
+                    <input type="text" id="courseName"
+                           placeholder="Course Name">
+
+                    <input type="text" id="courseCode"
+                           placeholder="Course Code">
+
+                    <input type="text" id="instructor"
+                           placeholder="Instructor Name">
+
+                    <textarea id="courseDescription"
+                              placeholder="Course Description"></textarea>
+
+                    <button onclick="addCourse()">
+                        Add Course
+                    </button>
+
+                </div>
+
+                <h2>Available Courses</h2>
+
+                <div id="courseList"></div>
+
+            </div>
+
+            <!-- Course Details -->
+
+            <div id="courseDetails" class="page" hidden>
+
+                <h1>Course Details</h1>
+
+                <div id="detailsBox" class="box"></div>
+
+                <h2>Course Assignments</h2>
+
+                <div id="courseAssignments"></div>
+
+                <button onclick="showPage('courses')">
+                    Back to Courses
+                </button>
+
+            </div>
+
+            <!-- Assignments -->
+
+            <div id="assignments" class="page" hidden>
+
+                <h1>Assignments</h1>
+
+                <div class="box" id="assignmentForm">
+
+                    <h2>Create Assignment</h2>
+
+                    <input type="text" id="assignmentTitle"
+                           placeholder="Assignment Title">
+
+                    <textarea id="assignmentDescription"
+                              placeholder="Assignment Description"></textarea>
+
+                    <select id="selectCourse">
+                        <option value="">Select Course</option>
+                    </select>
+
+                    <label>Deadline</label>
+
+                    <input type="date" id="deadline">
+
+                    <button onclick="addAssignment()">
+                        Add Assignment
+                    </button>
+
+                </div>
+
+                <h2>All Assignments</h2>
+
+                <div id="assignmentList"></div>
+
+            </div>
+
+            <footer>
+                ITU LMS | Student-developed project | CS150
+            </footer>
+
+        </div>
+
+    </div>
+
+    <script src="script.js"></script>
 
 </body>
+
 </html>
