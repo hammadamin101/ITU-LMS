@@ -1,5 +1,7 @@
 import { auth, db } from "./firebase.js";
 
+import { loadCourses, clearCourses } from "./courses.js";
+
 import {
     createUserWithEmailAndPassword,
     signInWithEmailAndPassword,
@@ -176,14 +178,19 @@ onAuthStateChanged(auth, function (user) {
             "Welcome, " + (user.displayName || user.email) + "!";
 
         window.showPage("dashboard");
+
+        loadCourses();
     }
 
     else {
 
-        document.getElementById("loginPage").hidden = false;
+    document.getElementById("loginPage").hidden = false;
 
-        document.getElementById("mainPage").hidden = true;
-    }
+    document.getElementById("mainPage").hidden = true;
+
+    clearCourses();
+
+}
 
 });
 
@@ -205,13 +212,6 @@ window.showPage = function (pageName) {
 };
 
 
-// Course functionality will be added later
-
-window.addCourse = function () {
-
-    alert("Course management will be added next.");
-
-};
 
 
 // Assignment functionality will be added later
